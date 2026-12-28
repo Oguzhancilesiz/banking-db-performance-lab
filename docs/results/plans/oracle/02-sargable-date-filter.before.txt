@@ -1,0 +1,27 @@
+SQL_ID  5m73gsxyvhmvx, child number 0
+-------------------------------------
+SELECT type_code, direction, COUNT(*) AS transaction_count, SUM(amount)
+AS total_amount FROM transactions WHERE TO_CHAR(booked_at, 'YYYYMMDD')
+= :day GROUP BY type_code, direction ORDER BY type_code, direction
+
+Plan hash value: 430528165
+
+-----------------------------------------------------------------------------------------------
+| Id  | Operation             | Name                      | E-Rows |  OMem |  1Mem | Used-Mem |
+-----------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT      |                           |        |       |       |          |
+|   1 |  SORT GROUP BY        |                           |      8 |  2048 |  2048 | 2048  (0)|
+|*  2 |   INDEX FAST FULL SCAN| IX_TRANSACTIONS_BOOKED_AT |  20000 |       |       |          |
+-----------------------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   2 - filter(TO_CHAR(INTERNAL_FUNCTION("BOOKED_AT"),'YYYYMMDD')=:DAY)
+
+Note
+-----
+   - Warning: basic plan statistics not available. These are only collected when:
+       * hint 'gather_plan_statistics' is used for the statement or
+       * parameter 'statistics_level' is set to 'ALL', at session or system level
+

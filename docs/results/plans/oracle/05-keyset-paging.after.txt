@@ -1,0 +1,38 @@
+SQL_ID  a0bg19kfzpp65, child number 0
+-------------------------------------
+-- The first range predicate is redundant for correctness but gives the
+optimizer a seek boundary. SELECT transaction_id, booked_at, direction,
+amount, type_code FROM transactions WHERE account_id = :accountId   AND
+booked_at <= :lastBookedAt   AND (booked_at < :lastBookedAt OR
+transaction_id < :lastId) ORDER BY booked_at DESC, transaction_id DESC
+FETCH FIRST 50 ROWS ONLY
+
+Plan hash value: 245628489
+
+-----------------------------------------------------------------
+| Id  | Operation          | Name                      | E-Rows |
+-----------------------------------------------------------------
+|   0 | SELECT STATEMENT   |                           |        |
+|*  1 |  COUNT STOPKEY     |                           |        |
+|   2 |   VIEW             |                           |     50 |
+|*  3 |    INDEX RANGE SCAN| IX_TRANSACTIONS_STATEMENT |   4601 |
+-----------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   1 - filter(ROWNUM<=50)
+   3 - access("ACCOUNT_ID"=:ACCOUNTID AND
+              "TRANSACTIONS"."SYS_NC00009$">=SYS_OP_DESCEND(:LASTBOOKEDAT) AND
+              "TRANSACTIONS"."SYS_NC00009$" IS NOT NULL)
+       filter((SYS_OP_UNDESCEND("TRANSACTIONS"."SYS_NC00009$")<=:LASTBOO
+              KEDAT AND (SYS_OP_UNDESCEND("TRANSACTIONS"."SYS_NC00010$")<:LASTID OR
+              SYS_OP_UNDESCEND("TRANSACTIONS"."SYS_NC00009$")<:LASTBOOKEDAT)))
+
+Note
+-----
+   - dynamic statistics used: dynamic sampling (level=AUTO (SYSTEM))
+   - Warning: basic plan statistics not available. These are only collected when:
+       * hint 'gather_plan_statistics' is used for the statement or
+       * parameter 'statistics_level' is set to 'ALL', at session or system level
+

@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DbLab.Bench/DbLab.Bench.csproj" />
+    <Project Path="src/Statement.Api/Statement.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DbLab.IntegrationTests/DbLab.IntegrationTests.csproj" />
+    <Project Path="tests/DbLab.Tests/DbLab.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,158 @@
+{
+  "engine": "oracle",
+  "version": "Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free Version 23.26.4.0.0",
+  "transactions": 2000000,
+  "iterations": 5,
+  "scenarios": [
+    {
+      "id": "01-account-statement",
+      "title": "Account statement for one month",
+      "technique": "Composite covering index",
+      "before": {
+        "rows": 1689,
+        "logicalReads": 33832,
+        "medianMs": 121.4894,
+        "fingerprint": "f2ff6b095d43e567",
+        "planSummary": "TABLE ACCESS FULL (TRANSACTIONS)",
+        "planFile": "01-account-statement.before.txt"
+      },
+      "after": {
+        "rows": 1689,
+        "logicalReads": 13,
+        "medianMs": 2.6928,
+        "fingerprint": "f2ff6b095d43e567",
+        "planSummary": "INDEX RANGE SCAN (IX_TRANSACTIONS_STATEMENT)",
+        "planFile": "01-account-statement.after.txt"
+      },
+      "addedMegabytes": 104,
+      "sameResult": true,
+      "readReduction": 2602.4615384615386
+    },
+    {
+      "id": "02-sargable-date-filter",
+      "title": "Daily totals by transaction type",
+      "technique": "Range predicate instead of TO_CHAR() on the column",
+      "before": {
+        "rows": 10,
+        "logicalReads": 8806,
+        "medianMs": 298.0417,
+        "fingerprint": "68be6fe42a310f89",
+        "planSummary": "INDEX FAST FULL SCAN (IX_TRANSACTIONS_BOOKED_AT)",
+        "planFile": "02-sargable-date-filter.before.txt"
+      },
+      "after": {
+        "rows": 10,
+        "logicalReads": 15,
+        "medianMs": 0.8975,
+        "fingerprint": "68be6fe42a310f89",
+        "planSummary": "INDEX RANGE SCAN (IX_TRANSACTIONS_BOOKED_AT)",
+        "planFile": "02-sargable-date-filter.after.txt"
+      },
+      "addedMegabytes": 0,
+      "sameResult": true,
+      "readReduction": 587.0666666666667
+    },
+    {
+      "id": "03-implicit-conversion",
+      "title": "Lookup by external reference",
+      "technique": "Bind VARCHAR2 instead of NUMBER",
+      "before": {
+        "rows": 1,
+        "logicalReads": 33832,
+        "medianMs": 251.0621,
+        "fingerprint": "fed1e0a10e2c9843",
+        "planSummary": "TABLE ACCESS FULL (TRANSACTIONS)",
+        "planFile": "03-implicit-conversion.before.txt"
+      },
+      "after": {
+        "rows": 1,
+        "logicalReads": 4,
+        "medianMs": 0.2535,
+        "fingerprint": "fed1e0a10e2c9843",
+        "planSummary": "TABLE ACCESS BY INDEX ROWID (TRANSACTIONS) + INDEX UNIQUE SCAN (UX_TRANSACTIONS_REFERENCE)",
+        "planFile": "03-implicit-conversion.after.txt"
+      },
+      "addedMegabytes": 0,
+      "sameResult": true,
+      "readReduction": 8458
+    },
+    {
+      "id": "04-pending-payment-queue",
+      "title": "Next 100 due payment orders",
+      "technique": "Function-based index that skips finished rows",
+      "before": {
+        "rows": 100,
+        "logicalReads": 7630,
+        "medianMs": 28.7436,
+        "fingerprint": "ddcae84d94257d1d",
+        "planSummary": "TABLE ACCESS FULL (PAYMENT_ORDERS)",
+        "planFile": "04-pending-payment-queue.before.txt"
+      },
+      "after": {
+        "rows": 100,
+        "logicalReads": 102,
+        "medianMs": 0.6587,
+        "fingerprint": "ddcae84d94257d1d",
+        "planSummary": "TABLE ACCESS BY INDEX ROWID (PAYMENT_ORDERS) + INDEX RANGE SCAN (IX_PAYMENT_ORDERS_PENDING)",
+        "planFile": "04-pending-payment-queue.after.txt"
+      },
+      "addedMegabytes": 0.0625,
+      "sameResult": true,
+      "readReduction": 74.80392156862744
+    },
+    {
+      "id": "05-keyset-paging",
+      "title": "Deep page of a busy account",
+      "technique": "Keyset paging instead of OFFSET",
+      "before": {
+        "rows": 50,
+        "logicalReads": 179,
+        "medianMs": 10.6182,
+        "fingerprint": "2d5123d1e9d68d30",
+        "planSummary": "INDEX RANGE SCAN (IX_TRANSACTIONS_STATEMENT)",
+        "planFile": "05-keyset-paging.before.txt"
+      },
+      "after": {
+        "rows": 50,
+        "logicalReads": 3,
+        "medianMs": 0.4696,
+        "fingerprint": "2d5123d1e9d68d30",
+        "planSummary": "INDEX RANGE SCAN (IX_TRANSACTIONS_STATEMENT)",
+        "planFile": "05-keyset-paging.after.txt"
+      },
+      "addedMegabytes": 0,
+      "sameResult": true,
+      "readReduction": 59.666666666666664
+    },
+    {
+      "id": "06-monthly-branch-report",
+      "title": "Two-year monthly totals per branch",
+      "technique": "Materialized view with query rewrite",
+      "before": {
+        "rows": 9600,
+        "logicalReads": 35409,
+        "medianMs": 1062.5848,
+        "fingerprint": "3468c4e65c7382e4",
+        "planSummary": "TABLE ACCESS FULL (ACCOUNTS) + TABLE ACCESS FULL (TRANSACTIONS)",
+        "planFile": "06-monthly-branch-report.before.txt"
+      },
+      "after": {
+        "rows": 9600,
+        "logicalReads": 46,
+        "medianMs": 15.2479,
+        "fingerprint": "3468c4e65c7382e4",
+        "planSummary": "MAT_VIEW REWRITE ACCESS FULL (MV_MONTHLY_BRANCH_TOTALS)",
+        "planFile": "06-monthly-branch-report.after.txt"
+      },
+      "addedMegabytes": 0.8125,
+      "sameResult": true,
+      "readReduction": 769.7608695652174
+    }
+  ],
+  "writeCost": {
+    "baselineMs": 477.8416,
+    "baselineReads": 122259,
+    "indexedMs": 1020.9534,
+    "indexedReads": 182888
+  }
+}

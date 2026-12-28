@@ -1,0 +1,329 @@
+<ShowPlanXML xmlns="http://schemas.microsoft.com/sqlserver/2004/07/showplan" Version="1.564" Build="16.0.4335.5">
+  <BatchSequence>
+    <Batch>
+      <Statements>
+        <StmtSimple StatementText="SELECT a.branch_code, DATEFROMPARTS(YEAR(t.booked_at), MONTH(t.booked_at), 1) AS booked_month, t.direction,&#xA;       COUNT_BIG(*) AS transaction_count, SUM(t.amount) AS total_amount&#xA;FROM dbo.transactions AS t&#xA;JOIN dbo.accounts AS a ON a.account_id = t.account_id&#xA;GROUP BY a.branch_code, DATEFROMPARTS(YEAR(t.booked_at), MONTH(t.booked_at), 1), t.direction&#xA;ORDER BY a.branch_code, booked_month, t.direction" StatementId="1" StatementCompId="1" StatementType="SELECT" StatementSqlHandle="0x090012D00ADD721C736739DBF3E8D152F5840000000000000000000000000000000000000000000000000000" DatabaseContextSettingsId="1" ParentObjectId="0" StatementParameterizationType="0" RetrievedFromCache="true" StatementSubTreeCost="84.0191" StatementEstRows="2e+06" SecurityPolicyApplied="false" StatementOptmLevel="FULL" QueryHash="0x75A457EB221B55B9" QueryPlanHash="0x50A93CB934F3F245" CardinalityEstimationModelVersion="160" BatchModeOnRowStoreUsed="true">
+          <StatementSetOptions QUOTED_IDENTIFIER="true" ARITHABORT="false" CONCAT_NULL_YIELDS_NULL="true" ANSI_NULLS="true" ANSI_PADDING="true" ANSI_WARNINGS="true" NUMERIC_ROUNDABORT="false"></StatementSetOptions>
+          <QueryPlan DegreeOfParallelism="4" MemoryGrant="41288" CachedPlanSize="88" CompileTime="65" CompileCPU="10" CompileMemory="704">
+            <ThreadStat Branches="1" UsedThreads="4">
+              <ThreadReservation NodeId="0" ReservedThreads="5"></ThreadReservation>
+            </ThreadStat>
+            <MemoryGrantInfo SerialRequiredMemory="4248" SerialDesiredMemory="28464" RequiredMemory="17064" DesiredMemory="41288" RequestedMemory="41288" GrantWaitTime="0" MaxQueryMemory="595248" GrantedMemory="41288" MaxUsedMemory="11712" LastRequestedMemory="41352" IsMemoryGrantFeedbackAdjusted="Yes: Percentile Adjusting"></MemoryGrantInfo>
+            <OptimizerHardwareDependentProperties EstimatedAvailableMemoryGrant="104857" EstimatedPagesCached="26214" EstimatedAvailableDegreeOfParallelism="2" MaxCompileMemory="2274848"></OptimizerHardwareDependentProperties>
+            <OptimizerStatsUsage>
+              <StatisticsInfo LastUpdate="2026-12-28T15:34:49.38" ModificationCount="0" SamplingPercent="5.0537" Statistics="[_WA_Sys_00000004_74AE54BC]" Table="[transactions]" Schema="[dbo]" Database="[BankLab]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-12-28T15:34:20.89" ModificationCount="0" SamplingPercent="100" Statistics="[ux_transactions_reference]" Table="[transactions]" Schema="[dbo]" Database="[BankLab]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-12-28T15:34:21.03" ModificationCount="0" SamplingPercent="100" Statistics="[uq_accounts_iban]" Table="[accounts]" Schema="[dbo]" Database="[BankLab]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-12-28T15:34:53.14" ModificationCount="0" SamplingPercent="57.7315" Statistics="[_WA_Sys_00000004_6FE99F9F]" Table="[accounts]" Schema="[dbo]" Database="[BankLab]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-12-28T15:34:20.94" ModificationCount="0" SamplingPercent="100" Statistics="[pk_accounts]" Table="[accounts]" Schema="[dbo]" Database="[BankLab]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-12-28T15:34:21.08" ModificationCount="0" SamplingPercent="100" Statistics="[ix_accounts_customer]" Table="[accounts]" Schema="[dbo]" Database="[BankLab]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-12-28T15:34:20.06" ModificationCount="0" SamplingPercent="100" Statistics="[ix_transactions_account]" Table="[transactions]" Schema="[dbo]" Database="[BankLab]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-12-28T15:34:46.07" ModificationCount="0" SamplingPercent="4.8495" Statistics="[_WA_Sys_00000003_74AE54BC]" Table="[transactions]" Schema="[dbo]" Database="[BankLab]"></StatisticsInfo>
+            </OptimizerStatsUsage>
+            <WaitStats>
+              <Wait WaitType="CXSYNC_PORT" WaitTimeMs="261" WaitCount="5"></Wait>
+              <Wait WaitType="HTDELETE" WaitTimeMs="9" WaitCount="12"></Wait>
+              <Wait WaitType="BPSORT" WaitTimeMs="9" WaitCount="72"></Wait>
+              <Wait WaitType="RESERVED_MEMORY_ALLOCATION_EXT" WaitTimeMs="9" WaitCount="657"></Wait>
+              <Wait WaitType="CXPACKET" WaitTimeMs="5" WaitCount="8"></Wait>
+              <Wait WaitType="HTBUILD" WaitTimeMs="3" WaitCount="12"></Wait>
+              <Wait WaitType="HTREPARTITION" WaitTimeMs="1" WaitCount="6"></Wait>
+              <Wait WaitType="SOS_SCHEDULER_YIELD" WaitTimeMs="1" WaitCount="234"></Wait>
+            </WaitStats>
+            <QueryTimeStats ElapsedTime="268" CpuTime="1026"></QueryTimeStats>
+            <RelOp NodeId="0" PhysicalOp="Parallelism" LogicalOp="Gather Streams" EstimateRows="2e+06" EstimateIO="0" EstimateCPU="15.697" AvgRowSize="38" EstimatedTotalSubtreeCost="84.0191" Parallel="1" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+              <OutputList>
+                <ColumnReference Database="[BankLab]" Schema="[dbo]" Table="[transactions]" Alias="[t]" Column="direction"></ColumnReference>
+                <ColumnReference Database="[BankLab]" Schema="[dbo]" Table="[accounts]" Alias="[a]" Column="branch_code"></ColumnReference>
+                <ColumnReference Column="Expr1002"></ColumnReference>
+                <ColumnReference Column="Expr1003"></ColumnReference>
+                <ColumnReference Column="Expr1004"></ColumnReference>
+              </OutputList>
+              <RunTimeInformation>
+                <RunTimeCountersPerThread Thread="0" ActualRows="9600" Batches="0" ActualElapsedms="263" ActualCPUms="0" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+              </RunTimeInformation>
+              <Parallelism>
+                <RelOp NodeId="1" PhysicalOp="Sort" LogicalOp="Sort" EstimateRows="2e+06" EstimateIO="30.03" EstimateCPU="3.3294" AvgRowSize="38" EstimatedTotalSubtreeCost="68.3172" Parallel="1" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Batch">
+                  <OutputList>
+                    <ColumnReference Database="[BankLab]" Schema="[dbo]" Table="[transactions]" Alias="[t]" Column="direction"></ColumnReference>
+                    <ColumnReference Database="[BankLab]" Schema="[dbo]" Table="[accounts]" Alias="[a]" Column="branch_code"></ColumnReference>
+                    <ColumnReference Column="Expr1002"></ColumnReference>
+                    <ColumnReference Column="Expr1003"></ColumnReference>
+                    <ColumnReference Column="Expr1004"></ColumnReference>
+                  </OutputList>
+                  <MemoryFractions Input="1" Output="1"></MemoryFractions>
+                  <RunTimeInformation>
+                    <RunTimeCountersPerThread Thread="4" ActualRows="0" Batches="0" ActualElapsedms="2" ActualCPUms="1" ActualScans="0" ActualLogicalReads="0" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualEndOfScans="0" ActualExecutions="1" ActualExecutionMode="Batch"></RunTimeCountersPerThread>
+                    <RunTimeCountersPerThread Thread="3" ActualRows="0" Batches="0" ActualElapsedms="4" ActualCPUms="1" ActualScans="0" ActualLogicalReads="0" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualEndOfScans="0" ActualExecutions="1" ActualExecutionMode="Batch"></RunTimeCountersPerThread>
+                    <RunTimeCountersPerThread Thread="2" ActualRows="0" Batches="0" ActualElapsedms="2" ActualCPUms="1" ActualScans="0" ActualLogicalReads="0" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualEndOfScans="0" ActualExecutions="1" ActualExecutionMode="Batch"></RunTimeCountersPerThread>
+                    <RunTimeCountersPerThread Thread="1" ActualRows="9600" Batches="11" ActualElapsedms="4" ActualCPUms="1" ActualScans="0" ActualLogicalReads="0" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualEndOfScans="0" ActualExecutions="1" ActualExecutionMode="Batch"></RunTimeCountersPerThread>
+                    <RunTimeCountersPerThread Thread="0" ActualRows="0" Batches="0" ActualElapsedms="0" ActualCPUms="0" ActualEndOfScans="0" ActualExecutions="0" ActualExecutionMode="Batch"></RunTimeCountersPerThread>
+                  </RunTimeInformation>
+                  <Sort Distinct="0">
+                    <OrderBy>
+                      <OrderByColumn Ascending="1">
+                        <ColumnReference Database="[BankLab]" Schema="[dbo]" Table="[accounts]" Alias="[a]" Column="branch_code"></ColumnReference>
+                      </OrderByColumn>
+                      <OrderByColumn Ascending="1">
+                        <ColumnReference Column="Expr1002"></ColumnReference>
+                      </OrderByColumn>
+                      <OrderByColumn Ascending="1">
+                        <ColumnReference Database="[BankLab]" Schema="[dbo]" Table="[transactions]" Alias="[t]" Column="direction"></ColumnReference>
+                      </OrderByColumn>
+                    </OrderBy>
+                    <RelOp NodeId="2" PhysicalOp="Hash Match" LogicalOp="Aggregate" EstimateRows="2e+06" EstimateIO="0" EstimateCPU="3.58402" AvgRowSize="38" EstimatedTotalSubtreeCost="34.9577" Parallel="1" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Batch">
+                      <OutputList>
+                        <ColumnReference Database="[BankLab]" Schema="[dbo]" Table="[transactions]" Alias="[t]" Column="direction"></ColumnReference>
+                        <ColumnReference Database="[BankLab]" Schema="[dbo]" Table="[accounts]" Alias="[a]" Column="branch_code"></ColumnReference>
+                        <ColumnReference Column="Expr1002"></ColumnReference>
+                        <ColumnReference Column="Expr1003"></ColumnReference>
+                        <ColumnReference Column="Expr1004"></ColumnReference>
+                      </OutputList>
+                      <MemoryFractions Input="0" Output="0"></MemoryFractions>
+                      <RunTimeInformation>
+                        <RunTimeCountersPerThread Thread="4" ActualRows="942" Batches="2" ActualElapsedms="17" ActualCPUms="16" ActualScans="0" ActualLogicalReads="0" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualEndOfScans="0" ActualExecutions="1" ActualExecutionMode="Batch"></RunTimeCountersPerThread>
+                        <RunTimeCountersPerThread Thread="3" ActualRows="918" Batches="2" ActualElapsedms="15" ActualCPUms="14" ActualScans="0" ActualLogicalReads="0" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualEndOfScans="0" ActualExecutions="1" ActualExecutionMode="Batch"></RunTimeCountersPerThread>
+                        <RunTimeCountersPerThread Thread="2" ActualRows="3865" Batches="5" ActualElapsedms="16" ActualCPUms="15" ActualScans="0" ActualLogicalReads="0" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualEndOfScans="0" ActualExecutions="1" ActualExecutionMode="Batch"></RunTimeCountersPerThread>
+                        <RunTimeCountersPerThread Thread="1" ActualRows="3875" Batches="5" ActualElapsedms="16" ActualCPUms="15" ActualScans="0" ActualLogicalReads="0" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualEndOfScans="0" ActualExecutions="1" ActualExecutionMode="Batch"></RunTimeCountersPerThread>
+                        <RunTimeCountersPerThread Thread="0" ActualRows="0" Batches="0" ActualElapsedms="0" ActualCPUms="0" ActualEndOfScans="0" ActualExecutions="0" ActualExecutionMode="Batch"></RunTimeCountersPerThread>
+                      </RunTimeInformation>
+                      <Hash>
+                        <DefinedValues>
+                          <DefinedValue>
+                            <ColumnReference Column="Expr1003"></ColumnReference>
+                            <ScalarOperator ScalarString="COUNT(*)">
+                              <Aggregate Distinct="0" AggType="COUNT*"></Aggregate>
+                            </ScalarOperator>
+                          </DefinedValue>
+                          <DefinedValue>
+                            <ColumnReference Column="Expr1004"></ColumnReference>
+                            <ScalarOperator ScalarString="SUM([BankLab].[dbo].[transactions].[amount] as [t].[amount])">
+                              <Aggregate Distinct="0" AggType="SUM">
+                                <ScalarOperator>
+                                  <Identifier>
+                                    <ColumnReference Database="[BankLab]" Schema="[dbo]" Table="[transactions]" Alias="[t]" Column="amount"></ColumnReference>
+                                  </Identifier>
+                                </ScalarOperator>
+                              </Aggregate>
+                            </ScalarOperator>
+                          </DefinedValue>
+                        </DefinedValues>
+                        <HashKeysBuild>
+                          <ColumnReference Database="[BankLab]" Schema="[dbo]" Table="[accounts]" Alias="[a]" Column="branch_code"></ColumnReference>
+                          <ColumnReference Column="Expr1002"></ColumnReference>
+                          <ColumnReference Database="[BankLab]" Schema="[dbo]" Table="[transactions]" Alias="[t]" Column="direction"></ColumnReference>
+                        </HashKeysBuild>
+                        <BuildResidual>
+                          <ScalarOperator ScalarString="[BankLab].[dbo].[accounts].[branch_code] as [a].[branch_code] = [BankLab].[dbo].[accounts].[branch_code] as [a].[branch_code] AND [Expr1002] = [Expr1002] AND [BankLab].[dbo].[transactions].[direction] as [t].[direction] = [BankLab].[dbo].[transactions].[direction] as [t].[direction]">
+                            <Logical Operation="AND">
+                              <ScalarOperator>
+                                <Logical Operation="AND">
+                                  <ScalarOperator>
+                                    <Compare CompareOp="IS">
+                                      <ScalarOperator>
+                                        <Identifier>
+                                          <ColumnReference Database="[BankLab]" Schema="[dbo]" Table="[accounts]" Alias="[a]" Column="branch_code"></ColumnReference>
+                                        </Identifier>
+                                      </ScalarOperator>
+                                      <ScalarOperator>
+                                        <Identifier>
+                                          <ColumnReference Database="[BankLab]" Schema="[dbo]" Table="[accounts]" Alias="[a]" Column="branch_code"></ColumnReference>
+                                        </Identifier>
+                                      </ScalarOperator>
+                                    </Compare>
+                                  </ScalarOperator>
+                                  <ScalarOperator>
+                                    <Compare CompareOp="IS">
+                                      <ScalarOperator>
+                                        <Identifier>
+                                          <ColumnReference Column="Expr1002"></ColumnReference>
+                                        </Identifier>
+                                      </ScalarOperator>
+                                      <ScalarOperator>
+                                        <Identifier>
+                                          <ColumnReference Column="Expr1002"></ColumnReference>
+                                        </Identifier>
+                                      </ScalarOperator>
+                                    </Compare>
+                                  </ScalarOperator>
+                                </Logical>
+                              </ScalarOperator>
+                              <ScalarOperator>
+                                <Compare CompareOp="IS">
+                                  <ScalarOperator>
+                                    <Identifier>
+                                      <ColumnReference Database="[BankLab]" Schema="[dbo]" Table="[transactions]" Alias="[t]" Column="direction"></ColumnReference>
+                                    </Identifier>
+                                  </ScalarOperator>
+                                  <ScalarOperator>
+                                    <Identifier>
+                                      <ColumnReference Database="[BankLab]" Schema="[dbo]" Table="[transactions]" Alias="[t]" Column="direction"></ColumnReference>
+                                    </Identifier>
+                                  </ScalarOperator>
+                                </Compare>
+                              </ScalarOperator>
+                            </Logical>
+                          </ScalarOperator>
+                        </BuildResidual>
+                        <RelOp NodeId="3" PhysicalOp="Hash Match" LogicalOp="Inner Join" EstimateRows="2e+06" EstimateIO="0" EstimateCPU="0.728775" AvgRowSize="22" EstimatedTotalSubtreeCost="31.3737" Parallel="1" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Batch">
+                          <OutputList>
+                            <ColumnReference Database="[BankLab]" Schema="[dbo]" Table="[transactions]" Alias="[t]" Column="direction"></ColumnReference>
+                            <ColumnReference Database="[BankLab]" Schema="[dbo]" Table="[transactions]" Alias="[t]" Column="amount"></ColumnReference>
+                            <ColumnReference Database="[BankLab]" Schema="[dbo]" Table="[accounts]" Alias="[a]" Column="branch_code"></ColumnReference>
+                            <ColumnReference Column="Expr1002"></ColumnReference>
+                          </OutputList>
+                          <MemoryFractions Input="0" Output="0"></MemoryFractions>
+                          <RunTimeInformation>
+                            <RunTimeCountersPerThread Thread="4" ActualRows="504560" Batches="561" ActualElapsedms="16" ActualCPUms="13" ActualScans="0" ActualLogicalReads="0" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualEndOfScans="0" ActualExecutions="1" ActualExecutionMode="Batch"></RunTimeCountersPerThread>
+                            <RunTimeCountersPerThread Thread="3" ActualRows="504561" Batches="561" ActualElapsedms="14" ActualCPUms="13" ActualScans="0" ActualLogicalReads="0" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualEndOfScans="0" ActualExecutions="1" ActualExecutionMode="Batch"></RunTimeCountersPerThread>
+                            <RunTimeCountersPerThread Thread="2" ActualRows="511547" Batches="569" ActualElapsedms="16" ActualCPUms="13" ActualScans="0" ActualLogicalReads="0" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualEndOfScans="0" ActualExecutions="1" ActualExecutionMode="Batch"></RunTimeCountersPerThread>
+                            <RunTimeCountersPerThread Thread="1" ActualRows="479332" Batches="533" ActualElapsedms="18" ActualCPUms="13" ActualScans="0" ActualLogicalReads="0" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualEndOfScans="0" ActualExecutions="1" ActualExecutionMode="Batch"></RunTimeCountersPerThread>
+                            <RunTimeCountersPerThread Thread="0" ActualRows="0" Batches="0" ActualElapsedms="0" ActualCPUms="0" ActualEndOfScans="0" ActualExecutions="0" ActualExecutionMode="Batch"></RunTimeCountersPerThread>
+                          </RunTimeInformation>
+                          <Hash>
+                            <DefinedValues></DefinedValues>
+                            <HashKeysBuild>
+                              <ColumnReference Database="[BankLab]" Schema="[dbo]" Table="[accounts]" Alias="[a]" Column="account_id"></ColumnReference>
+                            </HashKeysBuild>
+                            <HashKeysProbe>
+                              <ColumnReference Database="[BankLab]" Schema="[dbo]" Table="[transactions]" Alias="[t]" Column="account_id"></ColumnReference>
+                            </HashKeysProbe>
+                            <ProbeResidual>
+                              <ScalarOperator ScalarString="[BankLab].[dbo].[transactions].[account_id] as [t].[account_id]=[BankLab].[dbo].[accounts].[account_id] as [a].[account_id]">
+                                <Compare CompareOp="EQ">
+                                  <ScalarOperator>
+                                    <Identifier>
+                                      <ColumnReference Database="[BankLab]" Schema="[dbo]" Table="[transactions]" Alias="[t]" Column="account_id"></ColumnReference>
+                                    </Identifier>
+                                  </ScalarOperator>
+                                  <ScalarOperator>
+                                    <Identifier>
+                                      <ColumnReference Database="[BankLab]" Schema="[dbo]" Table="[accounts]" Alias="[a]" Column="account_id"></ColumnReference>
+                                    </Identifier>
+                                  </ScalarOperator>
+                                </Compare>
+                              </ScalarOperator>
+                            </ProbeResidual>
+                            <RelOp NodeId="4" PhysicalOp="Clustered Index Scan" LogicalOp="Clustered Index Scan" EstimateRows="200000" EstimatedRowsRead="200000" EstimateIO="1.46979" EstimateCPU="0.110078" AvgRowSize="17" EstimatedTotalSubtreeCost="1.57987" TableCardinality="200000" Parallel="1" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Batch">
+                              <OutputList>
+                                <ColumnReference Database="[BankLab]" Schema="[dbo]" Table="[accounts]" Alias="[a]" Column="account_id"></ColumnReference>
+                                <ColumnReference Database="[BankLab]" Schema="[dbo]" Table="[accounts]" Alias="[a]" Column="branch_code"></ColumnReference>
+                              </OutputList>
+                              <RunTimeInformation>
+                                <RunTimeCountersPerThread Thread="4" ActualRows="51712" Batches="58" ActualElapsedms="8" ActualCPUms="8" ActualScans="1" ActualLogicalReads="536" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="51712" ActualEndOfScans="0" ActualExecutions="1" ActualExecutionMode="Batch"></RunTimeCountersPerThread>
+                                <RunTimeCountersPerThread Thread="3" ActualRows="51327" Batches="58" ActualElapsedms="8" ActualCPUms="8" ActualScans="1" ActualLogicalReads="532" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="51327" ActualEndOfScans="0" ActualExecutions="1" ActualExecutionMode="Batch"></RunTimeCountersPerThread>
+                                <RunTimeCountersPerThread Thread="2" ActualRows="51712" Batches="58" ActualElapsedms="8" ActualCPUms="8" ActualScans="1" ActualLogicalReads="536" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="51712" ActualEndOfScans="0" ActualExecutions="1" ActualExecutionMode="Batch"></RunTimeCountersPerThread>
+                                <RunTimeCountersPerThread Thread="1" ActualRows="45249" Batches="51" ActualElapsedms="8" ActualCPUms="8" ActualScans="1" ActualLogicalReads="469" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="45249" ActualEndOfScans="0" ActualExecutions="1" ActualExecutionMode="Batch"></RunTimeCountersPerThread>
+                                <RunTimeCountersPerThread Thread="0" ActualRows="0" Batches="0" ActualElapsedms="0" ActualCPUms="0" ActualEndOfScans="0" ActualExecutions="0" ActualExecutionMode="Batch"></RunTimeCountersPerThread>
+                              </RunTimeInformation>
+                              <IndexScan Ordered="0" ForcedIndex="0" ForceSeek="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+                                <DefinedValues>
+                                  <DefinedValue>
+                                    <ColumnReference Database="[BankLab]" Schema="[dbo]" Table="[accounts]" Alias="[a]" Column="account_id"></ColumnReference>
+                                  </DefinedValue>
+                                  <DefinedValue>
+                                    <ColumnReference Database="[BankLab]" Schema="[dbo]" Table="[accounts]" Alias="[a]" Column="branch_code"></ColumnReference>
+                                  </DefinedValue>
+                                </DefinedValues>
+                                <Object Database="[BankLab]" Schema="[dbo]" Table="[accounts]" Index="[pk_accounts]" Alias="[a]" IndexKind="Clustered" Storage="RowStore"></Object>
+                              </IndexScan>
+                            </RelOp>
+                            <RelOp NodeId="5" PhysicalOp="Compute Scalar" LogicalOp="Compute Scalar" EstimateRows="2e+06" EstimateIO="0" EstimateCPU="0.01" AvgRowSize="28" EstimatedTotalSubtreeCost="29.0651" Parallel="1" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Batch">
+                              <OutputList>
+                                <ColumnReference Database="[BankLab]" Schema="[dbo]" Table="[transactions]" Alias="[t]" Column="account_id"></ColumnReference>
+                                <ColumnReference Database="[BankLab]" Schema="[dbo]" Table="[transactions]" Alias="[t]" Column="direction"></ColumnReference>
+                                <ColumnReference Database="[BankLab]" Schema="[dbo]" Table="[transactions]" Alias="[t]" Column="amount"></ColumnReference>
+                                <ColumnReference Column="Expr1002"></ColumnReference>
+                              </OutputList>
+                              <RunTimeInformation>
+                                <RunTimeCountersPerThread Thread="4" ActualRows="504560" Batches="561" ActualElapsedms="76" ActualCPUms="76" ActualScans="0" ActualLogicalReads="0" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualEndOfScans="0" ActualExecutions="1" ActualExecutionMode="Batch"></RunTimeCountersPerThread>
+                                <RunTimeCountersPerThread Thread="3" ActualRows="504561" Batches="561" ActualElapsedms="77" ActualCPUms="77" ActualScans="0" ActualLogicalReads="0" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualEndOfScans="0" ActualExecutions="1" ActualExecutionMode="Batch"></RunTimeCountersPerThread>
+                                <RunTimeCountersPerThread Thread="2" ActualRows="511547" Batches="569" ActualElapsedms="78" ActualCPUms="77" ActualScans="0" ActualLogicalReads="0" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualEndOfScans="0" ActualExecutions="1" ActualExecutionMode="Batch"></RunTimeCountersPerThread>
+                                <RunTimeCountersPerThread Thread="1" ActualRows="479332" Batches="533" ActualElapsedms="76" ActualCPUms="76" ActualScans="0" ActualLogicalReads="0" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualEndOfScans="0" ActualExecutions="1" ActualExecutionMode="Batch"></RunTimeCountersPerThread>
+                                <RunTimeCountersPerThread Thread="0" ActualRows="0" Batches="0" ActualElapsedms="0" ActualCPUms="0" ActualEndOfScans="0" ActualExecutions="0" ActualExecutionMode="Batch"></RunTimeCountersPerThread>
+                              </RunTimeInformation>
+                              <ComputeScalar>
+                                <DefinedValues>
+                                  <DefinedValue>
+                                    <ColumnReference Column="Expr1002"></ColumnReference>
+                                    <ScalarOperator ScalarString="datefromparts(datepart(year,[BankLab].[dbo].[transactions].[booked_at] as [t].[booked_at]),datepart(month,[BankLab].[dbo].[transactions].[booked_at] as [t].[booked_at]),(1))">
+                                      <Intrinsic FunctionName="datefromparts">
+                                        <ScalarOperator>
+                                          <Intrinsic FunctionName="datepart">
+                                            <ScalarOperator>
+                                              <Const ConstValue="(0)"></Const>
+                                            </ScalarOperator>
+                                            <ScalarOperator>
+                                              <Identifier>
+                                                <ColumnReference Database="[BankLab]" Schema="[dbo]" Table="[transactions]" Alias="[t]" Column="booked_at"></ColumnReference>
+                                              </Identifier>
+                                            </ScalarOperator>
+                                          </Intrinsic>
+                                        </ScalarOperator>
+                                        <ScalarOperator>
+                                          <Intrinsic FunctionName="datepart">
+                                            <ScalarOperator>
+                                              <Const ConstValue="(2)"></Const>
+                                            </ScalarOperator>
+                                            <ScalarOperator>
+                                              <Identifier>
+                                                <ColumnReference Database="[BankLab]" Schema="[dbo]" Table="[transactions]" Alias="[t]" Column="booked_at"></ColumnReference>
+                                              </Identifier>
+                                            </ScalarOperator>
+                                          </Intrinsic>
+                                        </ScalarOperator>
+                                        <ScalarOperator>
+                                          <Const ConstValue="(1)"></Const>
+                                        </ScalarOperator>
+                                      </Intrinsic>
+                                    </ScalarOperator>
+                                  </DefinedValue>
+                                </DefinedValues>
+                                <RelOp NodeId="6" PhysicalOp="Clustered Index Scan" LogicalOp="Clustered Index Scan" EstimateRows="2e+06" EstimatedRowsRead="2e+06" EstimateIO="27.955" EstimateCPU="1.10008" AvgRowSize="32" EstimatedTotalSubtreeCost="29.0551" TableCardinality="2e+06" Parallel="1" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Batch">
+                                  <OutputList>
+                                    <ColumnReference Database="[BankLab]" Schema="[dbo]" Table="[transactions]" Alias="[t]" Column="account_id"></ColumnReference>
+                                    <ColumnReference Database="[BankLab]" Schema="[dbo]" Table="[transactions]" Alias="[t]" Column="booked_at"></ColumnReference>
+                                    <ColumnReference Database="[BankLab]" Schema="[dbo]" Table="[transactions]" Alias="[t]" Column="direction"></ColumnReference>
+                                    <ColumnReference Database="[BankLab]" Schema="[dbo]" Table="[transactions]" Alias="[t]" Column="amount"></ColumnReference>
+                                  </OutputList>
+                                  <RunTimeInformation>
+                                    <RunTimeCountersPerThread Thread="4" ActualRows="504560" Batches="561" ActualElapsedms="136" ActualCPUms="136" ActualScans="1" ActualLogicalReads="9620" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="504560" ActualEndOfScans="0" ActualExecutions="1" ActualExecutionMode="Batch"></RunTimeCountersPerThread>
+                                    <RunTimeCountersPerThread Thread="3" ActualRows="504561" Batches="561" ActualElapsedms="138" ActualCPUms="138" ActualScans="1" ActualLogicalReads="9620" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="504561" ActualEndOfScans="0" ActualExecutions="1" ActualExecutionMode="Batch"></RunTimeCountersPerThread>
+                                    <RunTimeCountersPerThread Thread="2" ActualRows="511547" Batches="569" ActualElapsedms="136" ActualCPUms="136" ActualScans="1" ActualLogicalReads="9755" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="511547" ActualEndOfScans="0" ActualExecutions="1" ActualExecutionMode="Batch"></RunTimeCountersPerThread>
+                                    <RunTimeCountersPerThread Thread="1" ActualRows="479332" Batches="533" ActualElapsedms="135" ActualCPUms="135" ActualScans="1" ActualLogicalReads="9139" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="479332" ActualEndOfScans="0" ActualExecutions="1" ActualExecutionMode="Batch"></RunTimeCountersPerThread>
+                                    <RunTimeCountersPerThread Thread="0" ActualRows="0" Batches="0" ActualElapsedms="0" ActualCPUms="0" ActualEndOfScans="0" ActualExecutions="0" ActualExecutionMode="Batch"></RunTimeCountersPerThread>
+                                  </RunTimeInformation>
+                                  <IndexScan Ordered="0" ForcedIndex="0" ForceSeek="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+                                    <DefinedValues>
+                                      <DefinedValue>
+                                        <ColumnReference Database="[BankLab]" Schema="[dbo]" Table="[transactions]" Alias="[t]" Column="account_id"></ColumnReference>
+                                      </DefinedValue>
+                                      <DefinedValue>
+                                        <ColumnReference Database="[BankLab]" Schema="[dbo]" Table="[transactions]" Alias="[t]" Column="booked_at"></ColumnReference>
+                                      </DefinedValue>
+                                      <DefinedValue>
+                                        <ColumnReference Database="[BankLab]" Schema="[dbo]" Table="[transactions]" Alias="[t]" Column="direction"></ColumnReference>
+                                      </DefinedValue>
+                                      <DefinedValue>
+                                        <ColumnReference Database="[BankLab]" Schema="[dbo]" Table="[transactions]" Alias="[t]" Column="amount"></ColumnReference>
+                                      </DefinedValue>
+                                    </DefinedValues>
+                                    <Object Database="[BankLab]" Schema="[dbo]" Table="[transactions]" Index="[pk_transactions]" Alias="[t]" IndexKind="Clustered" Storage="RowStore"></Object>
+                                  </IndexScan>
+                                </RelOp>
+                              </ComputeScalar>
+                            </RelOp>
+                          </Hash>
+                        </RelOp>
+                      </Hash>
+                    </RelOp>
+                  </Sort>
+                </RelOp>
+              </Parallelism>
+            </RelOp>
+          </QueryPlan>
+        </StmtSimple>
+      </Statements>
+    </Batch>
+  </BatchSequence>
+</ShowPlanXML>

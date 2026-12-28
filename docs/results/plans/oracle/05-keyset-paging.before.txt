@@ -1,0 +1,35 @@
+SQL_ID  9bjt870zwvztd, child number 0
+-------------------------------------
+SELECT transaction_id, booked_at, direction, amount, type_code FROM
+transactions WHERE account_id = :accountId ORDER BY booked_at DESC,
+transaction_id DESC OFFSET :skip ROWS FETCH NEXT 50 ROWS ONLY
+
+Plan hash value: 2146366695
+
+-------------------------------------------------------------------------------------------------
+| Id  | Operation               | Name                      | E-Rows |  OMem |  1Mem | Used-Mem |
+-------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT        |                           |        |       |       |          |
+|   1 |  SORT ORDER BY          |                           |  42175 |  4096 |  4096 | 4096  (0)|
+|*  2 |   VIEW                  |                           |  42175 |       |       |          |
+|*  3 |    WINDOW NOSORT STOPKEY|                           |  42175 |  1621K|   625K|          |
+|*  4 |     FILTER              |                           |        |       |       |          |
+|*  5 |      INDEX RANGE SCAN   | IX_TRANSACTIONS_STATEMENT |  42175 |       |       |          |
+-------------------------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   2 - filter(("from$_subquery$_002"."rowlimit_$$_rownumber"<=GREATEST(FLOOR(TO_NUMBER(TO
+              _CHAR(:SKIP))),0)+50 AND "from$_subquery$_002"."rowlimit_$$_rownumber">:SKIP))
+   3 - filter(ROW_NUMBER() OVER ( ORDER BY "TRANSACTIONS"."SYS_NC00009$","TRANSACTIONS"."
+              SYS_NC00010$")<=GREATEST(FLOOR(TO_NUMBER(TO_CHAR(:SKIP))),0)+50)
+   4 - filter(:SKIP<GREATEST(FLOOR(TO_NUMBER(TO_CHAR(:SKIP))),0)+50)
+   5 - access("ACCOUNT_ID"=:ACCOUNTID)
+
+Note
+-----
+   - Warning: basic plan statistics not available. These are only collected when:
+       * hint 'gather_plan_statistics' is used for the statement or
+       * parameter 'statistics_level' is set to 'ALL', at session or system level
+

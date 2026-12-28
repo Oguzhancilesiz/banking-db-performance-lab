@@ -1,0 +1,67 @@
+# Local lab. Ports are bound to 127.0.0.1 and passwords come from .env (create it with scripts/init-env.sh).
+name: banking-db-lab
+
+x-hardened: &hardened
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-CU28-GDR1-ubuntu-22.04
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_MEMORY_LIMIT_MB: "4096"
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?Run scripts/init-env.sh first}
+    ports: ["127.0.0.1:14333:1433"]
+    volumes: ["sqlserver-data:/var/opt/mssql"]
+    healthcheck:
+      test: ["CMD-SHELL", "SQLCMDPASSWORD=\"$$MSSQL_SA_PASSWORD\" /opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -Q 'SELECT 1' -b -o /dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 15s
+
+  oracle:
+    image: gvenzl/oracle-free:23-slim-faststart
+    profiles: [oracle]
+    environment:
+      ORACLE_PASSWORD: ${ORACLE_PASSWORD:?Run scripts/init-env.sh first}
+      APP_USER: LAB
+      APP_USER_PASSWORD: ${LAB_DB_PASSWORD:?Run scripts/init-env.sh first}
+    ports: ["127.0.0.1:15210:1521"]
+    volumes: ["./docker/oracle:/container-entrypoint-initdb.d:ro"]
+    healthcheck:
+      test: ["CMD", "healthcheck.sh"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 15s
+
+  # Creates the schema, synthetic data and indexes once, then exits.
+  database-init:
+    <<: *hardened
+    build: { context: ., target: lab }
+    command: ["init", "sqlserver", "--rows", "${LAB_ROWS:-200000}"]
+    environment:
+      # The container's certificate is self-signed. In a real environment, use a trusted one and drop the last setting.
+      DBLAB_SQLSERVER: Server=sqlserver;Database=BankLab;User Id=sa;Password=${MSSQL_SA_PASSWORD};TrustServerCertificate=True
+      DBLAB_APP_PASSWORD: ${LAB_DB_PASSWORD:?Run scripts/init-env.sh first}
+    depends_on:
+      sqlserver: { condition: service_healthy }
+
+  api:
+    <<: *hardened
+    build: { context: ., target: api }
+    environment:
+      ConnectionStrings__Bank: Server=sqlserver;Database=BankLab;User Id=statement_api;Password=${LAB_DB_PASSWORD};TrustServerCertificate=True;Application Name=statement-api
+      DOTNET_EnableDiagnostics: "0"
+    ports: ["127.0.0.1:8080:8080"]
+    depends_on:
+      database-init: { condition: service_completed_successfully }
+    restart: unless-stopped
+
+volumes:
+  sqlserver-data:

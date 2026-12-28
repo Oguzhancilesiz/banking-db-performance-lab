@@ -1,0 +1,30 @@
+SQL_ID  5sc5j6qhmtt4m, child number 0
+-------------------------------------
+SELECT transaction_id, booked_at, direction, amount, type_code FROM
+transactions WHERE account_id = :accountId AND booked_at >= :fromDate
+AND booked_at < :toDate ORDER BY booked_at DESC, transaction_id DESC
+
+Plan hash value: 1862310248
+
+--------------------------------------------------------------------------------
+| Id  | Operation           | Name         | E-Rows |  OMem |  1Mem | Used-Mem |
+--------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT    |              |        |       |       |          |
+|   1 |  SORT ORDER BY      |              |   1791 |   115K|   115K|  102K (0)|
+|*  2 |   FILTER            |              |        |       |       |          |
+|*  3 |    TABLE ACCESS FULL| TRANSACTIONS |   1791 |       |       |          |
+--------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   2 - filter(:TODATE>:FROMDATE)
+   3 - filter(("ACCOUNT_ID"=:ACCOUNTID AND "BOOKED_AT">=:FROMDATE AND
+              "BOOKED_AT"<:TODATE))
+
+Note
+-----
+   - Warning: basic plan statistics not available. These are only collected when:
+       * hint 'gather_plan_statistics' is used for the statement or
+       * parameter 'statistics_level' is set to 'ALL', at session or system level
+

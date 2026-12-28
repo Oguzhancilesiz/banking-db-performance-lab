@@ -1,0 +1,18 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[*.{yml,yaml,json,slnx,csproj,props}]
+indent_size = 2
+
+[*.cs]
+csharp_style_namespace_declarations = file_scoped:warning
+# SQL comes from versioned files in this repository and bound parameters, never from user input.
+dotnet_diagnostic.CA2100.severity = none
+dotnet_diagnostic.CA1707.severity = none

@@ -1,0 +1,26 @@
+SQL_ID  1hrvg7gjsq9vh, child number 1
+-------------------------------------
+SELECT transaction_id, account_id, booked_at, amount FROM transactions
+WHERE external_reference = :reference
+
+Plan hash value: 1897444335
+
+--------------------------------------------------------------------------
+| Id  | Operation                   | Name                      | E-Rows |
+--------------------------------------------------------------------------
+|   0 | SELECT STATEMENT            |                           |        |
+|   1 |  TABLE ACCESS BY INDEX ROWID| TRANSACTIONS              |      1 |
+|*  2 |   INDEX UNIQUE SCAN         | UX_TRANSACTIONS_REFERENCE |      1 |
+--------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   2 - access("EXTERNAL_REFERENCE"=:REFERENCE)
+
+Note
+-----
+   - Warning: basic plan statistics not available. These are only collected when:
+       * hint 'gather_plan_statistics' is used for the statement or
+       * parameter 'statistics_level' is set to 'ALL', at session or system level
+

@@ -1,0 +1,31 @@
+SQL_ID  gxmn944hp85x3, child number 0
+-------------------------------------
+SELECT order_id, account_id, scheduled_at, amount FROM payment_orders
+WHERE status = 'PENDING' AND scheduled_at <= :dueBefore ORDER BY
+scheduled_at, order_id FETCH FIRST 100 ROWS ONLY
+
+Plan hash value: 1223481344
+
+--------------------------------------------------------------------------------------
+| Id  | Operation               | Name           | E-Rows |  OMem |  1Mem | Used-Mem |
+--------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT        |                |        |       |       |          |
+|*  1 |  COUNT STOPKEY          |                |        |       |       |          |
+|   2 |   VIEW                  |                |    958 |       |       |          |
+|*  3 |    SORT ORDER BY STOPKEY|                |    958 |  9216 |  9216 | 8192  (0)|
+|*  4 |     TABLE ACCESS FULL   | PAYMENT_ORDERS |    958 |       |       |          |
+--------------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   1 - filter(ROWNUM<=100)
+   3 - filter(ROWNUM<=100)
+   4 - filter(("STATUS"='PENDING' AND "SCHEDULED_AT"<=:DUEBEFORE))
+
+Note
+-----
+   - Warning: basic plan statistics not available. These are only collected when:
+       * hint 'gather_plan_statistics' is used for the statement or
+       * parameter 'statistics_level' is set to 'ALL', at session or system level
+

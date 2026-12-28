@@ -1,0 +1,31 @@
+SQL_ID  28fdn4ftmnn3t, child number 0
+-------------------------------------
+SELECT type_code, direction, COUNT(*) AS transaction_count, SUM(amount)
+AS total_amount FROM transactions WHERE booked_at >= :dayStart AND
+booked_at < :dayStart + INTERVAL '1' DAY GROUP BY type_code, direction
+ORDER BY type_code, direction
+
+Plan hash value: 1004780046
+
+--------------------------------------------------------------------------------------------
+| Id  | Operation          | Name                      | E-Rows |  OMem |  1Mem | Used-Mem |
+--------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT   |                           |        |       |       |          |
+|   1 |  SORT GROUP BY     |                           |      8 |  2048 |  2048 | 2048  (0)|
+|*  2 |   FILTER           |                           |        |       |       |          |
+|*  3 |    INDEX RANGE SCAN| IX_TRANSACTIONS_BOOKED_AT |   2741 |       |       |          |
+--------------------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   2 - filter(:DAYSTART+INTERVAL'+01 00:00:00' DAY(2) TO SECOND(0)>:DAYSTART)
+   3 - access("BOOKED_AT">=:DAYSTART AND "BOOKED_AT"<:DAYSTART+INTERVAL'+01
+              00:00:00' DAY(2) TO SECOND(0))
+
+Note
+-----
+   - Warning: basic plan statistics not available. These are only collected when:
+       * hint 'gather_plan_statistics' is used for the statement or
+       * parameter 'statistics_level' is set to 'ALL', at session or system level
+

@@ -1,0 +1,33 @@
+SQL_ID  5sc5j6qhmtt4m, child number 0
+-------------------------------------
+SELECT transaction_id, booked_at, direction, amount, type_code FROM
+transactions WHERE account_id = :accountId AND booked_at >= :fromDate
+AND booked_at < :toDate ORDER BY booked_at DESC, transaction_id DESC
+
+Plan hash value: 2713325693
+
+----------------------------------------------------------------
+| Id  | Operation         | Name                      | E-Rows |
+----------------------------------------------------------------
+|   0 | SELECT STATEMENT  |                           |        |
+|*  1 |  FILTER           |                           |        |
+|*  2 |   INDEX RANGE SCAN| IX_TRANSACTIONS_STATEMENT |   1791 |
+----------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   1 - filter(:TODATE>:FROMDATE)
+   2 - access("ACCOUNT_ID"=:ACCOUNTID AND
+              "TRANSACTIONS"."SYS_NC00009$">SYS_OP_DESCEND(:TODATE) AND
+              "TRANSACTIONS"."SYS_NC00009$"<=SYS_OP_DESCEND(:FROMDATE))
+       filter((SYS_OP_UNDESCEND("TRANSACTIONS"."SYS_NC00009$")>=:FROMDAT
+              E AND SYS_OP_UNDESCEND("TRANSACTIONS"."SYS_NC00009$")<:TODATE))
+
+Note
+-----
+   - dynamic statistics used: dynamic sampling (level=AUTO (SYSTEM))
+   - Warning: basic plan statistics not available. These are only collected when:
+       * hint 'gather_plan_statistics' is used for the statement or
+       * parameter 'statistics_level' is set to 'ALL', at session or system level
+

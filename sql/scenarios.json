@@ -1,0 +1,52 @@
+[
+  {
+    "id": "01-account-statement",
+    "title": "Account statement for one month",
+    "technique": { "sqlserver": "Composite covering index", "oracle": "Composite covering index" },
+    "before": [
+      { "name": "accountId", "type": "int64", "value": "1" },
+      { "name": "fromDate", "type": "timestamp", "value": "2026-03-01" },
+      { "name": "toDate", "type": "timestamp", "value": "2026-04-01" }
+    ]
+  },
+  {
+    "id": "02-sargable-date-filter",
+    "title": "Daily totals by transaction type",
+    "technique": { "sqlserver": "Range predicate instead of CONVERT() on the column", "oracle": "Range predicate instead of TO_CHAR() on the column" },
+    "before": [ { "name": "day", "type": "varchar", "value": "20260316" } ],
+    "after": [ { "name": "dayStart", "type": "timestamp", "value": "2026-03-16" } ]
+  },
+  {
+    "id": "03-implicit-conversion",
+    "title": "Lookup by external reference",
+    "technique": { "sqlserver": "Bind VARCHAR instead of the .NET default NVARCHAR", "oracle": "Bind VARCHAR2 instead of NUMBER" },
+    "before": [ { "name": "reference", "type": "nvarchar", "oracleType": "number", "value": "{{sampleReference}}" } ],
+    "after": [ { "name": "reference", "type": "varchar", "value": "{{sampleReference}}" } ]
+  },
+  {
+    "id": "04-pending-payment-queue",
+    "title": "Next 100 due payment orders",
+    "technique": { "sqlserver": "Filtered index", "oracle": "Function-based index that skips finished rows" },
+    "before": [ { "name": "dueBefore", "type": "timestamp", "value": "2026-12-01" } ]
+  },
+  {
+    "id": "05-keyset-paging",
+    "title": "Deep page of a busy account",
+    "technique": { "sqlserver": "Keyset paging instead of OFFSET", "oracle": "Keyset paging instead of OFFSET" },
+    "before": [
+      { "name": "accountId", "type": "int64", "value": "1" },
+      { "name": "skip", "type": "int64", "value": "{{deepOffset}}" }
+    ],
+    "after": [
+      { "name": "accountId", "type": "int64", "value": "1" },
+      { "name": "lastBookedAt", "type": "timestamp", "query": "SELECT booked_at FROM transactions WHERE account_id = 1 ORDER BY booked_at DESC, transaction_id DESC OFFSET {{deepOffset}} - 1 ROWS FETCH NEXT 1 ROWS ONLY" },
+      { "name": "lastId", "type": "int64", "query": "SELECT transaction_id FROM transactions WHERE account_id = 1 ORDER BY booked_at DESC, transaction_id DESC OFFSET {{deepOffset}} - 1 ROWS FETCH NEXT 1 ROWS ONLY" }
+    ]
+  },
+  {
+    "id": "06-monthly-branch-report",
+    "title": "Two-year monthly totals per branch",
+    "technique": { "sqlserver": "Columnstore index plus statistics on the month expression", "oracle": "Materialized view with query rewrite" },
+    "before": []
+  }
+]

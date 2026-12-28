@@ -1,0 +1,158 @@
+{
+  "engine": "sqlserver",
+  "version": "Microsoft SQL Server 2022 (RTM-CU28-GDR) (KB5133578) - 16.0.4335.5 (X64)",
+  "transactions": 2000000,
+  "iterations": 5,
+  "scenarios": [
+    {
+      "id": "01-account-statement",
+      "title": "Account statement for one month",
+      "technique": "Composite covering index",
+      "before": {
+        "rows": 1689,
+        "logicalReads": 38136,
+        "medianMs": 96.5288,
+        "fingerprint": "f2ff6b095d43e567",
+        "planSummary": "Clustered Index Scan (pk_transactions)",
+        "planFile": "01-account-statement.before.sqlplan"
+      },
+      "after": {
+        "rows": 1689,
+        "logicalReads": 14,
+        "medianMs": 2.2595,
+        "fingerprint": "f2ff6b095d43e567",
+        "planSummary": "Index Seek (ix_transactions_statement)",
+        "planFile": "01-account-statement.after.sqlplan"
+      },
+      "addedMegabytes": 92.25781199999994,
+      "sameResult": true,
+      "readReduction": 2724
+    },
+    {
+      "id": "02-sargable-date-filter",
+      "title": "Daily totals by transaction type",
+      "technique": "Range predicate instead of CONVERT() on the column",
+      "before": {
+        "rows": 10,
+        "logicalReads": 9914,
+        "medianMs": 126.1257,
+        "fingerprint": "68be6fe42a310f89",
+        "planSummary": "Index Scan (ix_transactions_booked_at)",
+        "planFile": "02-sargable-date-filter.before.sqlplan"
+      },
+      "after": {
+        "rows": 10,
+        "logicalReads": 18,
+        "medianMs": 2.9799,
+        "fingerprint": "68be6fe42a310f89",
+        "planSummary": "Index Seek (ix_transactions_booked_at)",
+        "planFile": "02-sargable-date-filter.after.sqlplan"
+      },
+      "addedMegabytes": 0,
+      "sameResult": true,
+      "readReduction": 550.7777777777778
+    },
+    {
+      "id": "03-implicit-conversion",
+      "title": "Lookup by external reference",
+      "technique": "Bind VARCHAR instead of the .NET default NVARCHAR",
+      "before": {
+        "rows": 1,
+        "logicalReads": 8568,
+        "medianMs": 106.9537,
+        "fingerprint": "fed1e0a10e2c9843",
+        "planSummary": "Index Scan (ux_transactions_reference) + Key Lookup (pk_transactions)",
+        "planFile": "03-implicit-conversion.before.sqlplan"
+      },
+      "after": {
+        "rows": 1,
+        "logicalReads": 6,
+        "medianMs": 0.8968,
+        "fingerprint": "fed1e0a10e2c9843",
+        "planSummary": "Index Seek (ux_transactions_reference) + Key Lookup (pk_transactions)",
+        "planFile": "03-implicit-conversion.after.sqlplan"
+      },
+      "addedMegabytes": 0,
+      "sameResult": true,
+      "readReduction": 1428
+    },
+    {
+      "id": "04-pending-payment-queue",
+      "title": "Next 100 due payment orders",
+      "technique": "Filtered index",
+      "before": {
+        "rows": 100,
+        "logicalReads": 9224,
+        "medianMs": 36.1439,
+        "fingerprint": "ddcae84d94257d1d",
+        "planSummary": "Clustered Index Scan (pk_payment_orders)",
+        "planFile": "04-pending-payment-queue.before.sqlplan"
+      },
+      "after": {
+        "rows": 100,
+        "logicalReads": 2,
+        "medianMs": 0.6849,
+        "fingerprint": "ddcae84d94257d1d",
+        "planSummary": "Index Seek (ix_payment_orders_pending)",
+        "planFile": "04-pending-payment-queue.after.sqlplan"
+      },
+      "addedMegabytes": 0.109375,
+      "sameResult": true,
+      "readReduction": 4612
+    },
+    {
+      "id": "05-keyset-paging",
+      "title": "Deep page of a busy account",
+      "technique": "Keyset paging instead of OFFSET",
+      "before": {
+        "rows": 50,
+        "logicalReads": 180,
+        "medianMs": 5.4715,
+        "fingerprint": "2d5123d1e9d68d30",
+        "planSummary": "Index Seek (ix_transactions_statement)",
+        "planFile": "05-keyset-paging.before.sqlplan"
+      },
+      "after": {
+        "rows": 50,
+        "logicalReads": 3,
+        "medianMs": 0.6597,
+        "fingerprint": "2d5123d1e9d68d30",
+        "planSummary": "Index Seek (ix_transactions_statement)",
+        "planFile": "05-keyset-paging.after.sqlplan"
+      },
+      "addedMegabytes": 0,
+      "sameResult": true,
+      "readReduction": 60
+    },
+    {
+      "id": "06-monthly-branch-report",
+      "title": "Two-year monthly totals per branch",
+      "technique": "Columnstore index plus statistics on the month expression",
+      "before": {
+        "rows": 9600,
+        "logicalReads": 40228,
+        "medianMs": 279.5074,
+        "fingerprint": "3468c4e65c7382e4",
+        "planSummary": "Clustered Index Scan (pk_accounts) + Clustered Index Scan (pk_transactions)",
+        "planFile": "06-monthly-branch-report.before.sqlplan"
+      },
+      "after": {
+        "rows": 9600,
+        "logicalReads": 6107,
+        "medianMs": 246.2258,
+        "fingerprint": "3468c4e65c7382e4",
+        "planSummary": "Clustered Index Scan (pk_accounts) + Index Scan (ncci_transactions_reporting)",
+        "planFile": "06-monthly-branch-report.after.sqlplan"
+      },
+      "addedMegabytes": 31.898436999999944,
+      "sameResult": true,
+      "readReduction": 6.587195022105781
+    }
+  ],
+  "writeCost": {
+    "baselineMs": 405.7659,
+    "baselineReads": 129270,
+    "indexedMs": 839.276,
+    "indexedReads": 220096
+  }
+}

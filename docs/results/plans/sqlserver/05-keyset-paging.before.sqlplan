@@ -1,0 +1,101 @@
+<ShowPlanXML xmlns="http://schemas.microsoft.com/sqlserver/2004/07/showplan" Version="1.564" Build="16.0.4335.5">
+  <BatchSequence>
+    <Batch>
+      <Statements>
+        <StmtSimple StatementText="SELECT transaction_id, booked_at, direction, amount, type_code&#xA;FROM dbo.transactions&#xA;WHERE account_id = @accountId&#xA;ORDER BY booked_at DESC, transaction_id DESC&#xA;OFFSET @skip ROWS FETCH NEXT 50 ROWS ONLY" StatementId="1" StatementCompId="1" StatementType="SELECT" StatementSqlHandle="0x0900E81B0645ABAE7D398118F4343311B7420000000000000000000000000000000000000000000000000000" DatabaseContextSettingsId="1" ParentObjectId="0" StatementParameterizationType="1" RetrievedFromCache="true" StatementSubTreeCost="0.169602" StatementEstRows="50" SecurityPolicyApplied="false" StatementOptmLevel="FULL" QueryHash="0x9A302FAC81B965D2" QueryPlanHash="0x33DA83EBB770CC4A" StatementOptmEarlyAbortReason="GoodEnoughPlanFound" CardinalityEstimationModelVersion="160">
+          <StatementSetOptions QUOTED_IDENTIFIER="true" ARITHABORT="false" CONCAT_NULL_YIELDS_NULL="true" ANSI_NULLS="true" ANSI_PADDING="true" ANSI_WARNINGS="true" NUMERIC_ROUNDABORT="false"></StatementSetOptions>
+          <QueryPlan DegreeOfParallelism="1" CachedPlanSize="24" CompileTime="1" CompileCPU="1" CompileMemory="192">
+            <MemoryGrantInfo SerialRequiredMemory="0" SerialDesiredMemory="0" GrantedMemory="0" MaxUsedMemory="0"></MemoryGrantInfo>
+            <OptimizerHardwareDependentProperties EstimatedAvailableMemoryGrant="104857" EstimatedPagesCached="26214" EstimatedAvailableDegreeOfParallelism="2" MaxCompileMemory="2274424"></OptimizerHardwareDependentProperties>
+            <OptimizerStatsUsage>
+              <StatisticsInfo LastUpdate="2026-12-28T15:34:20.89" ModificationCount="0" SamplingPercent="100" Statistics="[ux_transactions_reference]" Table="[transactions]" Schema="[dbo]" Database="[BankLab]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-12-28T15:34:52.99" ModificationCount="0" SamplingPercent="100" Statistics="[ix_transactions_statement]" Table="[transactions]" Schema="[dbo]" Database="[BankLab]"></StatisticsInfo>
+              <StatisticsInfo LastUpdate="2026-12-28T15:34:20.06" ModificationCount="0" SamplingPercent="100" Statistics="[ix_transactions_account]" Table="[transactions]" Schema="[dbo]" Database="[BankLab]"></StatisticsInfo>
+            </OptimizerStatsUsage>
+            <QueryTimeStats ElapsedTime="6" CpuTime="6"></QueryTimeStats>
+            <RelOp NodeId="0" PhysicalOp="Top" LogicalOp="Top" EstimateRows="50" EstimateIO="0" EstimateCPU="0.003005" AvgRowSize="41" EstimatedTotalSubtreeCost="0.169602" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+              <OutputList>
+                <ColumnReference Database="[BankLab]" Schema="[dbo]" Table="[transactions]" Column="transaction_id"></ColumnReference>
+                <ColumnReference Database="[BankLab]" Schema="[dbo]" Table="[transactions]" Column="booked_at"></ColumnReference>
+                <ColumnReference Database="[BankLab]" Schema="[dbo]" Table="[transactions]" Column="direction"></ColumnReference>
+                <ColumnReference Database="[BankLab]" Schema="[dbo]" Table="[transactions]" Column="amount"></ColumnReference>
+                <ColumnReference Database="[BankLab]" Schema="[dbo]" Table="[transactions]" Column="type_code"></ColumnReference>
+              </OutputList>
+              <RunTimeInformation>
+                <RunTimeCountersPerThread Thread="0" ActualRows="50" Batches="0" ActualElapsedms="6" ActualCPUms="6" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+              </RunTimeInformation>
+              <Top RowCount="0" IsPercent="0" WithTies="0">
+                <OffsetExpression>
+                  <ScalarOperator ScalarString="[@skip]">
+                    <Identifier>
+                      <ColumnReference Column="@skip"></ColumnReference>
+                    </Identifier>
+                  </ScalarOperator>
+                </OffsetExpression>
+                <TopExpression>
+                  <ScalarOperator ScalarString="(50)">
+                    <Const ConstValue="(50)"></Const>
+                  </ScalarOperator>
+                </TopExpression>
+                <RelOp NodeId="1" PhysicalOp="Index Seek" LogicalOp="Index Seek" EstimateRows="30050" EstimateRowsWithoutRowGoal="40005" EstimatedRowsRead="40005" EstimateIO="0.176539" EstimateCPU="0.0441625" AvgRowSize="41" EstimatedTotalSubtreeCost="0.166597" TableCardinality="2e+06" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                  <OutputList>
+                    <ColumnReference Database="[BankLab]" Schema="[dbo]" Table="[transactions]" Column="transaction_id"></ColumnReference>
+                    <ColumnReference Database="[BankLab]" Schema="[dbo]" Table="[transactions]" Column="booked_at"></ColumnReference>
+                    <ColumnReference Database="[BankLab]" Schema="[dbo]" Table="[transactions]" Column="direction"></ColumnReference>
+                    <ColumnReference Database="[BankLab]" Schema="[dbo]" Table="[transactions]" Column="amount"></ColumnReference>
+                    <ColumnReference Database="[BankLab]" Schema="[dbo]" Table="[transactions]" Column="type_code"></ColumnReference>
+                  </OutputList>
+                  <RunTimeInformation>
+                    <RunTimeCountersPerThread Thread="0" ActualRows="30050" Batches="0" ActualElapsedms="5" ActualCPUms="5" ActualScans="1" ActualLogicalReads="180" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="30050" ActualEndOfScans="0" ActualExecutions="1" ActualExecutionMode="Row"></RunTimeCountersPerThread>
+                  </RunTimeInformation>
+                  <IndexScan Ordered="1" ScanDirection="FORWARD" ForcedIndex="0" ForceSeek="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+                    <DefinedValues>
+                      <DefinedValue>
+                        <ColumnReference Database="[BankLab]" Schema="[dbo]" Table="[transactions]" Column="transaction_id"></ColumnReference>
+                      </DefinedValue>
+                      <DefinedValue>
+                        <ColumnReference Database="[BankLab]" Schema="[dbo]" Table="[transactions]" Column="booked_at"></ColumnReference>
+                      </DefinedValue>
+                      <DefinedValue>
+                        <ColumnReference Database="[BankLab]" Schema="[dbo]" Table="[transactions]" Column="direction"></ColumnReference>
+                      </DefinedValue>
+                      <DefinedValue>
+                        <ColumnReference Database="[BankLab]" Schema="[dbo]" Table="[transactions]" Column="amount"></ColumnReference>
+                      </DefinedValue>
+                      <DefinedValue>
+                        <ColumnReference Database="[BankLab]" Schema="[dbo]" Table="[transactions]" Column="type_code"></ColumnReference>
+                      </DefinedValue>
+                    </DefinedValues>
+                    <Object Database="[BankLab]" Schema="[dbo]" Table="[transactions]" Index="[ix_transactions_statement]" IndexKind="NonClustered" Storage="RowStore"></Object>
+                    <SeekPredicates>
+                      <SeekPredicateNew>
+                        <SeekKeys>
+                          <Prefix ScanType="EQ">
+                            <RangeColumns>
+                              <ColumnReference Database="[BankLab]" Schema="[dbo]" Table="[transactions]" Column="account_id"></ColumnReference>
+                            </RangeColumns>
+                            <RangeExpressions>
+                              <ScalarOperator ScalarString="[@accountId]">
+                                <Identifier>
+                                  <ColumnReference Column="@accountId"></ColumnReference>
+                                </Identifier>
+                              </ScalarOperator>
+                            </RangeExpressions>
+                          </Prefix>
+                        </SeekKeys>
+                      </SeekPredicateNew>
+                    </SeekPredicates>
+                  </IndexScan>
+                </RelOp>
+              </Top>
+            </RelOp>
+            <ParameterList>
+              <ColumnReference Column="@skip" ParameterDataType="bigint" ParameterCompiledValue="(30000)" ParameterRuntimeValue="(30000)"></ColumnReference>
+              <ColumnReference Column="@accountId" ParameterDataType="bigint" ParameterCompiledValue="(1)" ParameterRuntimeValue="(1)"></ColumnReference>
+            </ParameterList>
+          </QueryPlan>
+        </StmtSimple>
+      </Statements>
+    </Batch>
+  </BatchSequence>
+</ShowPlanXML>

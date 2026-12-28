@@ -1,0 +1,33 @@
+SQL_ID  gnm3k1qfngzk7, child number 0
+-------------------------------------
+SELECT a.branch_code, TRUNC(t.booked_at, 'MM') AS booked_month,
+t.direction,        COUNT(*) AS transaction_count, SUM(t.amount) AS
+total_amount FROM transactions t JOIN accounts a ON a.account_id =
+t.account_id GROUP BY a.branch_code, TRUNC(t.booked_at, 'MM'),
+t.direction ORDER BY a.branch_code, booked_month, t.direction
+
+Plan hash value: 793229487
+
+---------------------------------------------------------------------------------
+| Id  | Operation            | Name         | E-Rows |  OMem |  1Mem | Used-Mem |
+---------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT     |              |        |       |       |          |
+|   1 |  SORT ORDER BY       |              |   1980K|   549K|   457K|  487K (0)|
+|   2 |   HASH GROUP BY      |              |   1980K|  1672K|  1338K| 1738K (0)|
+|*  3 |    HASH JOIN         |              |   1980K|    13M|  4290K|   13M (0)|
+|   4 |     TABLE ACCESS FULL| ACCOUNTS     |    200K|       |       |          |
+|   5 |     TABLE ACCESS FULL| TRANSACTIONS |   2000K|       |       |          |
+---------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   3 - access("A"."ACCOUNT_ID"="T"."ACCOUNT_ID")
+
+Note
+-----
+   - this is an adaptive plan
+   - Warning: basic plan statistics not available. These are only collected when:
+       * hint 'gather_plan_statistics' is used for the statement or
+       * parameter 'statistics_level' is set to 'ALL', at session or system level
+
